@@ -1,9 +1,12 @@
 <script lang="ts">
+	import type { ComponentType } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
 	export let type: HTMLButtonAttributes['type'] = 'button';
 
 	export let disabled = false;
+	export let icon: ComponentType | undefined = undefined;
+	export let iconPosition: 'left' | 'right' = 'right';
 </script>
 
 <button
@@ -16,16 +19,55 @@
 	on:focus
 	{...$$restProps}
 >
-	<slot />
+	{#if icon && iconPosition === 'left'}
+		<span class="btn-icon" aria-hidden="true">
+			<svelte:component this={icon} />
+		</span>
+	{/if}
+
+	<span class="btn-label">
+		<slot />
+	</span>
+
+	{#if icon && iconPosition === 'right'}
+		<span class="btn-icon" aria-hidden="true">
+			<svelte:component this={icon} />
+		</span>
+	{/if}
 </button>
 
 <style>
 	button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		line-height: 1;
 		color: #ffffff;
 		border-radius: 6px;
 		border: #ffffff;
 		padding: 16px;
 		cursor: pointer;
+	}
+
+	.btn-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+
+	/* Scale the child SVG to match the button's font size */
+	.btn-icon :global(svg) {
+		width: 1.15em;
+		height: 1.15em;
+		display: block;
+	}
+
+	.btn-label {
+		display: inline-flex;
+		align-items: center;
+		line-height: 1;
 	}
 
 	.primary {

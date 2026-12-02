@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Button from '../lib/components/Button.svelte';
+	import Button from './Button.svelte';
 
 	let status = '';
 	export let title: string = '';
