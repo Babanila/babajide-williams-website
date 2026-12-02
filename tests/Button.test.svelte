@@ -8,5 +8,5 @@
 		console.log('You click the button');
 	}}
 >
-	Click Me Now
+	<span data-testid="child">Click Me Now</span>
 </Button>

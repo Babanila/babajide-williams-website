@@ -10,26 +10,32 @@
 		event.preventDefault();
 
 		status = 'Submitting...';
+		try {
+			const form = event.currentTarget as HTMLFormElement;
+			const formData = new FormData(form);
+			const object = Object.fromEntries(formData);
+			const json = JSON.stringify(object);
 
-		const form = event.currentTarget as HTMLFormElement;
-		const formData = new FormData(form);
-		const object = Object.fromEntries(formData);
-		const json = JSON.stringify(object);
+			const response = await fetch('https://api.web3forms.com/submit', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+					Accept: 'application/json'
+				},
+				body: json
+			});
 
-		const response = await fetch('https://api.web3forms.com/submit', {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-				Accept: 'application/json'
-			},
-			body: json
-		});
+			const result = await response.json();
 
-		const result = await response.json();
-
-		if (result.success) {
-			status = result.message || 'Success';
-			form.reset();
+			if (result.success) {
+				status = result.message || 'Success';
+				form.reset();
+			} else {
+				status = result.message || 'Something went wrong.';
+			}
+		} catch (error) {
+			console.error('Form submission failed:', error);
+			status = 'Unable to submit the form. Please try again.';
 		}
 	};
 </script>
@@ -59,7 +65,7 @@
 				</div>
 			</div>
 			<div class="button-group">
-				<Button class="primary sm" on:click={(e) => handleSubmit(e)}>{submitWord}</Button>
+				<Button class="primary sm" type="submit">{submitWord}</Button>
 			</div>
 		</form>
 	</div>

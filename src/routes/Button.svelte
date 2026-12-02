@@ -1,10 +1,21 @@
 <script lang="ts">
-	let buttonProps = {
-		class: [$$restProps.class]
-	};
+	import type { HTMLButtonAttributes } from 'svelte/elements';
+
+	export let type: HTMLButtonAttributes['type'] = 'button';
+
+	export let disabled = false;
 </script>
 
-<button on:click on:mouseover on:mouseenter on:mouseleave on:focus {...buttonProps}>
+<button
+	{type}
+	{disabled}
+	on:click
+	on:mouseover
+	on:mouseenter
+	on:mouseleave
+	on:focus
+	{...$$restProps}
+>
 	<slot />
 </button>
 

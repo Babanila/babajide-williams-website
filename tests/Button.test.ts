@@ -11,3 +11,12 @@ test('button with slot', () => {
 
 	expect(child).toBeInTheDocument();
 });
+
+test('button renders its slotted content', () => {
+	render(ButtonTest);
+
+	const button = screen.getByRole('button');
+
+	expect(button).toBeInTheDocument();
+	expect(button).toHaveTextContent('Click Me Now');
+});
