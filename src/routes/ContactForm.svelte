@@ -6,9 +6,13 @@
 	export let description: string = '';
 	export let submitWord: string = '';
 
-	const handleSubmit = async (data: any) => {
+	const handleSubmit = async (event: SubmitEvent) => {
+		event.preventDefault();
+
 		status = 'Submitting...';
-		const formData = new FormData(data?.currentTarget);
+
+		const form = event.currentTarget as HTMLFormElement;
+		const formData = new FormData(form);
 		const object = Object.fromEntries(formData);
 		const json = JSON.stringify(object);
 
@@ -22,10 +26,10 @@
 		});
 
 		const result = await response.json();
+
 		if (result.success) {
-			console.log(result);
 			status = result.message || 'Success';
-			data.target.reset();
+			form.reset();
 		}
 	};
 </script>
