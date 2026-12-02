@@ -14,7 +14,7 @@
 
 <style>
 	.download-icon {
-		height: 1.3rem;
-		width: 1.3rem;
+		height: 1.5rem;
+		width: 1.5rem;
 	}
 </style>

@@ -17,9 +17,4 @@
 		width: 1.5rem;
 		transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
 	}
-
-	:global(.cta-link:hover) .arrow-up-right-icon,
-	:global(.btn:hover) .arrow-up-right-icon {
-		transform: translate(3px, -3px);
-	}
 </style>

@@ -38,6 +38,7 @@
 
 <style>
 	button {
+		height: 50px;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -59,8 +60,8 @@
 
 	/* Scale the child SVG to match the button's font size */
 	.btn-icon :global(svg) {
-		width: 1.15em;
-		height: 1.15em;
+		width: 1.15rem;
+		height: 1.15rem;
 		display: block;
 	}
 
