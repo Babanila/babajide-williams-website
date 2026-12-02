@@ -1,5 +1,5 @@
 <script>
-	import Button from '../src/routes/Button.svelte';
+	import Button from '../src/lib/components/Button.svelte';
 </script>
 
 <Button
