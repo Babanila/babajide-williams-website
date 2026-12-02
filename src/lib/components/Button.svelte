@@ -6,7 +6,7 @@
 
 	export let disabled = false;
 	export let icon: ComponentType | undefined = undefined;
-	export let iconPosition: 'left' | 'right' = 'right';
+	export let iconPosition: 'left' | 'right' = 'left';
 </script>
 
 <button
@@ -104,6 +104,15 @@
 	.active {
 		color: #3a86ff;
 		text-decoration: underline;
+	}
+
+	.underline .btn-label {
+		border-bottom: 2px solid transparent;
+		transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
+	.underline:hover .btn-label {
+		border-bottom-color: currentColor;
 	}
 
 	.sm {
