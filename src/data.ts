@@ -11,9 +11,13 @@ import video from '$lib/images/video.svg';
 import vote from '$lib/images/voting-box.png';
 import weather from '$lib/images/weather.svg';
 
-export type SocialConnectionType = {
+export type Status = 'idle' | 'sending' | 'sent';
+
+export type SocialType = {
 	name: string;
 	icon: string;
+	iconPosition?: 'left' | 'right';
+	link?: string | undefined;
 };
 
 export type SkillType = {
@@ -55,21 +59,62 @@ export type PortfolioItem = {
 
 export type ContactType = {
 	title: string;
+	headline: string;
 	description: string;
+	sentHeadline: string;
+	sentMessage: string;
+	resetButton: string;
+	nameLabel: string;
+	namePlaceholder: string;
+	emailLabel: string;
+	emailPlaceholder: string;
+	textareaLabel: string;
+	textareaPlaceholder: string;
+	buttonMessage: string;
+	sendingMessage: string;
+	fieldError: string;
+	emailError: string;
+	resultError: string;
+	formFailedError: string;
 };
 
-export const profile = {
+export type ProfileSocials = {
+	[key: string]: string;
+};
+
+export type ProfileType = {
+	name: string;
+	shortName: string;
+	nickname: string;
+	role: string;
+	location: string;
+	availability: string;
+	experience: string;
+	email: string;
+	phone: string;
+	headline: string;
+	intro: string;
+	value: string;
+	footerNote: string;
+	socials: ProfileSocials;
+};
+
+export const profile: ProfileType = {
 	name: 'Babajide Williams',
 	shortName: 'BW',
+	nickname: 'Babanila',
 	role: 'Senior Software Engineer',
 	location: 'Berlin, Germany',
+	availability: 'Available for work',
+	email: 'babanila@yahoo.com',
+	phone: '+49 176 301 720 22',
 	experience: '10+ years experience',
-	email: 'hello@babajidewilliams.dev',
 	headline: 'Engineering exceptional digital experiences through thoughtful software development.',
 	intro:
 		"I'm Babajide Williams, a Senior Software Engineer specialising in frontend architecture, React, TypeScript and scalable web applications.",
 	value:
 		'I turn complex problems into intuitive, high-performance digital products, combining strong engineering practices with a user-first mindset.',
+	footerNote: 'All rights reserved.',
 	socials: {
 		github: 'https://github.com',
 		linkedin: 'https://www.linkedin.com',
@@ -77,34 +122,25 @@ export const profile = {
 	}
 };
 
-export const home: Record<string, string> = {
-	firstname: 'Babajide',
-	surname: 'Williams',
-	title: 'Engineering exceptional digital experiences through thoughtful software development.',
-	introMessageOne:
-		"I'm Babajide Williams, a Senior Software Engineer specialising in frontend architecture, React, TypeScript and scalable web applications.",
-	introMessageTwo:
-		'I turn complex problems into intuitive, high-performance digital products, combining strong engineering practices with a user-first mindset.',
-	introMessage:
-		'I’m a solution-driven software engineer with over 10 years of experience in the IT world, providing a permanent solution to day-to-day challenges that gives the company a competitive edge and producing outstanding results for clients. My experience spans across multiple aspects of design and development process, with a primary focus on creating intuitive, accessible, and user-centered products. I’ve worked closely with designers to translate wireframes and prototypes into interactive, responsive interfaces, ensuring a smooth and engaging user journey across various devices. I concentrate on optimizing user flow and minimizing friction by simplifying navigation, enhancing load times, and ensuring consistent visual and interactive elements',
-	email: 'babanila@yahoo.com',
-	address: 'Berlin, Germany',
-	// phone: '+49 176 301 720 22',
-	skype: 'al.babanila',
-	facebook: 'https://www.facebook.com/Babanila/',
-	github: 'https://github.com/babanila',
-	linkedln: 'https://www.linkedin.com/in/babanila/',
-	instagram: 'https://www.instagram.com/babanila/',
-	thread: 'https://www.threads.net/@babanila'
-};
+export const profleTags: { label: string; accent?: boolean }[] = [
+	{ label: 'Senior Software Engineer', accent: true },
+	{ label: 'Berlin, Germany' },
+	{ label: '10+ years experience' }
+];
 
-export const infos: string[] = ['email', 'address'];
+export const infos: (keyof ProfileType)[] = ['email', 'location'];
 
-export const socialConnections: SocialConnectionType[] = [
-	{ name: 'github', icon: github },
-	{ name: 'linkedln', icon: linkedln },
-	{ name: 'facebook', icon: facebook },
-	{ name: 'instagram', icon: instagram }
+export const socials: SocialType[] = [
+	{ name: 'github', icon: github, link: 'https://github.com/babanila' },
+	{ name: 'linkedin', icon: linkedln, link: 'https://www.linkedin.com/in/babanila/' },
+	{ name: 'facebook', icon: facebook, link: 'https://www.facebook.com/Babanila/' },
+	{ name: 'instagram', icon: instagram, link: 'https://www.instagram.com/babanila/' }
+];
+
+export const exploreInfo: SocialType[] = [
+	{ name: 'Explore Projects', icon: 'ArrowUpRight', iconPosition: 'left' },
+	{ name: 'Download CV', icon: 'Download', iconPosition: 'left' },
+	{ name: 'Get in touch', icon: 'Email', iconPosition: 'left' }
 ];
 
 export const skills: SkillType = {
@@ -326,8 +362,25 @@ export const portfolioItems: PortfolioItem[] = [
 	}
 ];
 
-export const contactDetails: ContactType = {
+export const contact: ContactType = {
 	title: 'Contact',
+	headline: 'Let’s build something that feels inevitable.',
 	description:
-		'Looking for an experienced frontend developer or have an exciting project in mind? I’d be delighted to collaborate and help turn your ideas into impactful digital experiences. Feel free to get in touch!'
+		'I am currently open to senior frontend roles, architecture consulting, and select product collaborations. Berlin-based, remote-friendly across Europe.',
+	sentHeadline: 'Message received.',
+	sentMessage:
+		'Thank you - I read every note personally and typically reply within two working days.',
+	resetButton: 'Send another',
+	nameLabel: 'Name',
+	namePlaceholder: 'Your name',
+	emailLabel: 'Email',
+	emailPlaceholder: 'you@company.com',
+	textareaLabel: 'Message',
+	textareaPlaceholder: 'What are you building?',
+	buttonMessage: 'Send message',
+	sendingMessage: 'sending',
+	fieldError: 'Please fill in every field.',
+	emailError: 'That email does not look quite right.',
+	resultError: 'Something went wrong.',
+	formFailedError: 'Unable to submit the form. Please try again.'
 };
