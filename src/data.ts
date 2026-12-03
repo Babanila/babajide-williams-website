@@ -20,15 +20,6 @@ export type SocialType = {
 	link?: string | undefined;
 };
 
-export type SkillType = {
-	title: string;
-	description: string;
-	types: {
-		name: string;
-		details: string;
-	}[];
-};
-
 export type ExperienceType = {
 	title: string;
 	company: string;
@@ -55,27 +46,6 @@ export type PortfolioItem = {
 	date: string;
 	imageUrl: string;
 	gitUrl: string;
-};
-
-export type ContactType = {
-	title: string;
-	headline: string;
-	description: string;
-	sentHeadline: string;
-	sentMessage: string;
-	resetButton: string;
-	nameLabel: string;
-	namePlaceholder: string;
-	emailLabel: string;
-	emailPlaceholder: string;
-	textareaLabel: string;
-	textareaPlaceholder: string;
-	buttonMessage: string;
-	sendingMessage: string;
-	fieldError: string;
-	emailError: string;
-	resultError: string;
-	formFailedError: string;
 };
 
 export type ProfileSocials = {
@@ -142,32 +112,6 @@ export const exploreInfo: SocialType[] = [
 	{ name: 'Download CV', icon: 'Download', iconPosition: 'left' },
 	{ name: 'Get in touch', icon: 'Email', iconPosition: 'left' }
 ];
-
-export const skills: SkillType = {
-	title: 'Skills',
-	description:
-		'I’m driven by the thrill of collaborating with passionate individuals to bring extraordinary software to life. Creating something exceptional together fuels my creativity and pushes the boundaries of what’s possible.',
-	types: [
-		{
-			name: 'Web Development',
-			details: 'Javascript, Coffeescript, Nodejs, Nestjs, Python, SQL, MongoDB, PostgreSQL.'
-		},
-		{
-			name: 'Frontend Development',
-			details:
-				'HTML5, CSS3, LESS, SASS, SCSS, Tailwind, Bootstrap, React, Next.js, Svelte, Gatsby, Hugo.'
-		},
-		{
-			name: 'UI/UX Design',
-			details:
-				'Figma, Photoshop, Sketch, Prototyping, Wireframing, User Research, Usability Testing.'
-		},
-		{
-			name: 'Testing & CI/CD',
-			details: 'Storybook, Cypress, Jest, Mocha, Docker, GitHub-Actions, CircleCI, Jenkins.'
-		}
-	]
-};
 
 export const experienceDetails: ExperienceType[] = [
 	{
@@ -361,6 +305,63 @@ export const portfolioItems: PortfolioItem[] = [
 		gitUrl: 'https://github.com/Babanila/fut-weather-app'
 	}
 ];
+
+export type SkillGroupsType = {
+	title: string;
+	items: string[];
+}[];
+
+export const skillGroups: SkillGroupsType = [
+	{
+		title: 'Architecture',
+		items: [
+			'Frontend architecture',
+			'Design systems',
+			'Micro-frontends',
+			'Performance',
+			'Accessibility'
+		]
+	},
+	{
+		title: 'Languages & runtime',
+		items: ['TypeScript', 'JavaScript', 'HTML & CSS', 'Node.js', 'GraphQL']
+	},
+	{
+		title: 'Product surface',
+		items: ['React', 'Next.js', 'Testing Library', 'Playwright', 'Storybook']
+	},
+	{
+		title: 'How I work',
+		items: [
+			'Staff-level communication',
+			'Mentorship',
+			'Product thinking',
+			'Technical writing',
+			'Hiring'
+		]
+	}
+];
+
+export type ContactType = {
+	title: string;
+	headline: string;
+	description: string;
+	sentHeadline: string;
+	sentMessage: string;
+	resetButton: string;
+	nameLabel: string;
+	namePlaceholder: string;
+	emailLabel: string;
+	emailPlaceholder: string;
+	textareaLabel: string;
+	textareaPlaceholder: string;
+	buttonMessage: string;
+	sendingMessage: string;
+	fieldError: string;
+	emailError: string;
+	resultError: string;
+	formFailedError: string;
+};
 
 export const contact: ContactType = {
 	title: 'Contact',
