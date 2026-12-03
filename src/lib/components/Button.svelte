@@ -72,10 +72,10 @@
 	}
 
 	.primary {
-		background-color: #3a86ff;
+		background-color: #141413;
 	}
 	.primary:hover {
-		background-color: #1d3557;
+		background-color: #3a86ff;
 	}
 
 	.secondary {
