@@ -1,4 +1,5 @@
 <script lang="ts">
+	import About from '$lib/components/About.svelte';
 	import ContactForm from '$lib/components/ContactForm.svelte';
 	import Hero from '$lib/components/Hero.svelte';
 	import Skills from '$lib/components/Skills.svelte';
@@ -10,6 +11,7 @@
 </svelte:head>
 
 <Hero />
+<About />
 <Skills />
 <ContactForm />
 

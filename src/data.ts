@@ -28,13 +28,6 @@ export type ExperienceType = {
 	descriptions: string[];
 };
 
-export type EducationType = {
-	title: string;
-	institution: string;
-	date: string;
-	description: string;
-};
-
 export type ProjectType = {
 	title: string;
 	descriptions: string[];
@@ -51,52 +44,6 @@ export type PortfolioItem = {
 export type ProfileSocials = {
 	[key: string]: string;
 };
-
-export type ProfileType = {
-	name: string;
-	shortName: string;
-	nickname: string;
-	role: string;
-	location: string;
-	availability: string;
-	experience: string;
-	email: string;
-	phone: string;
-	headline: string;
-	intro: string;
-	value: string;
-	footerNote: string;
-	socials: ProfileSocials;
-};
-
-export const profile: ProfileType = {
-	name: 'Babajide Williams',
-	shortName: 'BW',
-	nickname: 'Babanila',
-	role: 'Senior Software Engineer',
-	location: 'Berlin, Germany',
-	availability: 'Available for work',
-	email: 'babanila@yahoo.com',
-	phone: '+49 176 301 720 22',
-	experience: '10+ years experience',
-	headline: 'Engineering exceptional digital experiences through thoughtful software development.',
-	intro:
-		"I'm Babajide Williams, a Senior Software Engineer specialising in frontend architecture, React, TypeScript and scalable web applications.",
-	value:
-		'I turn complex problems into intuitive, high-performance digital products, combining strong engineering practices with a user-first mindset.',
-	footerNote: 'All rights reserved.',
-	socials: {
-		github: 'https://github.com',
-		linkedin: 'https://www.linkedin.com',
-		x: 'https://x.com'
-	}
-};
-
-export const profleTags: { label: string; accent?: boolean }[] = [
-	{ label: 'Senior Software Engineer', accent: true },
-	{ label: 'Berlin, Germany' },
-	{ label: '10+ years experience' }
-];
 
 export const infos: (keyof ProfileType)[] = ['email', 'location'];
 
@@ -207,21 +154,6 @@ export const experienceDetails: ExperienceType[] = [
 	}
 ];
 
-export const educationDetails: EducationType[] = [
-	{
-		title: 'Master',
-		institution: 'University of Applied Science Kiel',
-		date: 'Oct, 2016 — Nov, 2020',
-		description: 'MSc (Hons) in Information Engineering.'
-	},
-	{
-		title: 'Bachelor',
-		institution: 'Federal University of Technology Akure',
-		date: 'Oct, 2005 — Nov, 2010',
-		description: 'BTech (Hons) in Computer Science.'
-	}
-];
-
 export const projectDetails: ProjectType[] = [
 	{
 		title: 'HealthHero GmbH',
@@ -304,6 +236,73 @@ export const portfolioItems: PortfolioItem[] = [
 		imageUrl: weather,
 		gitUrl: 'https://github.com/Babanila/fut-weather-app'
 	}
+];
+
+export type ProfileType = {
+	name: string;
+	shortName: string;
+	nickname: string;
+	role: string;
+	location: string;
+	availability: string;
+	experience: string;
+	email: string;
+	phone: string;
+	headline: string;
+	intro: string;
+	value: string;
+	skillTitle: string;
+	skillHeading: string;
+	footerNote: string;
+	socials: ProfileSocials;
+};
+
+export const profile: ProfileType = {
+	name: 'Babajide Williams',
+	shortName: 'BW',
+	nickname: 'Babanila',
+	role: 'Senior Software Engineer',
+	location: 'Berlin, Germany',
+	availability: 'Available for work',
+	email: 'babanila@yahoo.com',
+	phone: '+49 176 301 720 22',
+	experience: '10+ years experience',
+	headline: 'Engineering exceptional digital experiences through thoughtful software development.',
+	intro:
+		"I'm Babajide Williams, a Senior Software Engineer specialising in frontend architecture, React, TypeScript and scalable web applications.",
+	value:
+		'I turn complex problems into intuitive, high-performance digital products, combining strong engineering practices with a user-first mindset.',
+	skillTitle: 'Capabilities',
+	skillHeading: 'The craft I bring to a team.',
+	footerNote: 'All rights reserved.',
+	socials: {
+		github: 'https://github.com',
+		linkedin: 'https://www.linkedin.com',
+		x: 'https://x.com'
+	}
+};
+
+export const profleTags: { label: string; accent?: boolean }[] = [
+	{ label: 'Senior Software Engineer', accent: true },
+	{ label: 'Berlin, Germany' },
+	{ label: '10+ years experience' }
+];
+
+export const about = {
+	title: 'About',
+	headline: 'A user-first engineer who still cares about the internals.',
+	descriptions: [
+		'I grew up in Lagos, where I began building for the web, and later worked in Dubai before moving to Germany to pursue my master’s degree. After completing my studies, I began working in Germany and am now based in Berlin. With over 10 years of experience in software engineering, I build reliable, user-centered web applications across frontend and full-stack development.',
+		'Today I specialise in React and TypeScript, building reusable interfaces, improving performance, and helping codebases stay maintainable as products and teams grow. I’ve worked across healthcare, geospatial tools, and other digital products, and I care about how thoughtful engineering helps teams deliver better experiences.',
+		'Outside of work, I’m passionate about sharing knowledge and supporting the next generation of technology professionals. I enjoy teaching young people software development and coding, as well as mentoring engineers as they progress towards senior roles. I also value taking evening walks along the Spree to unwind and recharge. On weekends, I enjoy playing football and watching science fiction films.'
+	]
+};
+
+export const stats = [
+	{ value: '10+', label: 'Years shipping software' },
+	{ value: '40+', label: 'Products and platforms' },
+	{ value: '15', label: 'Young people taught and engineers mentored' },
+	{ value: 'Berlin', label: 'Based in Germany' }
 ];
 
 export type SkillGroupsType = {
