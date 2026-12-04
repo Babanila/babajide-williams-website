@@ -10,13 +10,16 @@
 	};
 
 	type ButtonProps = BaseProps &
-		HTMLButtonAttributes & {
+		Omit<HTMLButtonAttributes, 'class' | 'type' | 'disabled'> & {
 			href?: undefined;
+			type?: HTMLButtonAttributes['type'];
 		};
 
 	type AnchorProps = BaseProps &
-		HTMLAnchorAttributes & {
+		Omit<HTMLAnchorAttributes, 'class' | 'type'> & {
 			href: string;
+			type?: never;
+			disabled?: never;
 		};
 
 	type $$Props = ButtonProps | AnchorProps;
