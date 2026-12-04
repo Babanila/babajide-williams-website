@@ -10,7 +10,7 @@
 
 		<p class="copyright">
 			&copy; {currentYear}
-			{profile.nickname}.
+			{profile.name}.
 			{profile.footerNote}
 		</p>
 
