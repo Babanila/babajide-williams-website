@@ -3,7 +3,6 @@
 	import { browser } from '$app/environment';
 	import Close from '$lib/components/icons/Close.svelte';
 	import type { Project } from '../../data';
-	import Button from './Button.svelte';
 
 	export let project: Project | null = null;
 	export let onClose: (() => void) | undefined = undefined;
