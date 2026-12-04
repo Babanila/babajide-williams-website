@@ -1,5 +1,5 @@
 <script lang="ts">
-	import profile_image from '$lib/images/profile-image.jpeg';
+	import profile_image from '$lib/images/profile-image.webp';
 	import { about, profile, stats } from '../../data';
 </script>
 
