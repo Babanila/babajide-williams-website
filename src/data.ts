@@ -1,15 +1,14 @@
-import chat from '$lib/images/chat.svg';
 import facebook from '$lib/images/facebook.svg';
 import github from '$lib/images/github.svg';
 import instagram from '$lib/images/instagram.svg';
 import linkedln from '$lib/images/linkedin.svg';
-import note from '$lib/images/note.svg';
-import recipe from '$lib/images/recipe.svg';
-import schedule from '$lib/images/schedule.svg';
-import search from '$lib/images/search_icon.svg';
-import video from '$lib/images/video.svg';
-import vote from '$lib/images/voting-box.png';
-import weather from '$lib/images/weather.svg';
+import projectAmucad from '$lib/images/project-amucad.webp';
+import projectDesignSystem from '$lib/images/project-design-system.webp';
+import projectEcommerce from '$lib/images/project-ecommerce.webp';
+import projectHealthHero from '$lib/images/project-healthhero.webp';
+import projectLongcovid from '$lib/images/project-longcovid.webp';
+import projectNorthio from '$lib/images/project-northio.webp';
+import projectRuleEngine from '$lib/images/project-rule-engine.webp';
 
 export type Status = 'idle' | 'sending' | 'sent';
 
@@ -18,11 +17,6 @@ export type SocialType = {
 	icon: string;
 	iconPosition?: 'left' | 'right';
 	link?: string | undefined;
-};
-
-export type ProjectType = {
-	title: string;
-	descriptions: string[];
 };
 
 export type PortfolioItem = {
@@ -37,105 +31,6 @@ export type ProfileSocials = {
 	[key: string]: string;
 };
 
-export const infos: (keyof ProfileType)[] = ['email', 'location'];
-
-export const socials: SocialType[] = [
-	{ name: 'github', icon: github, link: 'https://github.com/babanila' },
-	{ name: 'linkedin', icon: linkedln, link: 'https://www.linkedin.com/in/babanila/' },
-	{ name: 'facebook', icon: facebook, link: 'https://www.facebook.com/Babanila/' },
-	{ name: 'instagram', icon: instagram, link: 'https://www.instagram.com/babanila/' }
-];
-
-export const exploreInfo: SocialType[] = [
-	{ name: 'Explore Projects', icon: 'ArrowUpRight', iconPosition: 'left' },
-	{ name: 'Download CV', icon: 'Download', iconPosition: 'left' },
-	{ name: 'Get in touch', icon: 'Email', iconPosition: 'left' }
-];
-
-export const projectDetails: ProjectType[] = [
-	{
-		title: 'HealthHero GmbH',
-		descriptions: [
-			`Led the frontend development of Fernarzt's Long COVID support platform, designed to provide comprehensive telemedicine services to individuals recovering from Long COVID, particularly those insured under various health plans. (https://www.fernarzt.com/long-covid/fuer-versicherte).`,
-			`Led the development of the Fernarzt Rule Engine, a flexible rule-based system designed to automate decision-making processes for medical assessments. By implementing a configurable rule engine and a clean, modular architecture, I simplified the creation of new rules and ensured that updates could be made easily without disrupting the system, providing a scalable solution for handling complex medical evaluation protocols.`
-		]
-	},
-	{
-		title: 'North.io GmbH',
-		descriptions: [
-			`Contributed to the development of Daimon and Daimon2 Project, an innovative initiative focused on maritime safety and environmental protection, by enhancing the monitoring and management of underwater munitions through a web-based application. These tools provided users with intuitive access to critical data, improving the efficiency of munitions tracking and environmental protection efforts.(http://www.daimonproject.com, https://www.amucad.org/daimon)`,
-			`Contributed to ErPad project which utilizes AI technologies like neural networks and GPU-based calculations for the automated extraction and connection of historical documents, making it easier to analyze large amounts of archival data based on geographic, temporal, and thematic relationships. (https://www.amucad.org/erpad)`,
-			`Contributed to the frontend development of a geospatial data analysis tool for North.io, providing users with an intuitive interface to visualize environmental and infrastructure data, and contributed to AMUCAD’s AI-powered Decision Support System (DSS) for marine munitions, facilitating data-driven decision-making for maritime safety and environmental protection.(https://www.amucad.org)`
-		]
-	},
-	{
-		title: 'Daizu GmbH',
-		descriptions: [
-			`Spearheaded the redesign and enhancement of the Sleep.ink e-commerce platform, focused on promoting and selling natural sleep aids and wellness products. (https://sleep.ink)`,
-			`Led the development of a comprehensive questionnaire app for BesserSchlafen, aimed at improving customer engagement by helping users identify personalized sleep solutions based on their individual needs and habits. (https://besserschlafen.de)`
-		]
-	}
-];
-
-export const portfolioItems: PortfolioItem[] = [
-	{
-		title: 'Recipe',
-		serviceType: 'backend',
-		date: 'Aug 21, 2024',
-		imageUrl: recipe,
-		gitUrl: 'https://github.com/Babanila/recipe'
-	},
-	{
-		title: 'Video App',
-		serviceType: 'full',
-		date: 'Jun 3, 2024',
-		imageUrl: video,
-		gitUrl: 'https://github.com/Babanila/vonage-video-app'
-	},
-	{
-		title: 'Note App',
-		serviceType: 'full',
-		date: 'Oct 4, 2023',
-		imageUrl: note,
-		gitUrl: 'https://github.com/Babanila/note-app'
-	},
-	{
-		title: 'Scheduling App',
-		serviceType: 'full',
-		date: 'Feb 16, 2023',
-		imageUrl: schedule,
-		gitUrl: 'https://github.com/Babanila/scheduling-app'
-	},
-	{
-		title: 'Search Service',
-		serviceType: 'backend',
-		date: 'Jun 16, 2020',
-		imageUrl: search,
-		gitUrl: 'https://github.com/Babanila/search-service'
-	},
-	{
-		title: 'Chat App',
-		serviceType: 'frontend',
-		date: 'Sep 22, 2019',
-		imageUrl: chat,
-		gitUrl: 'https://github.com/Babanila/chat-app'
-	},
-	{
-		title: 'Voting App',
-		serviceType: 'frontend',
-		date: 'Oct 21, 2019',
-		imageUrl: vote,
-		gitUrl: 'https://github.com/Babanila/voting-app'
-	},
-	{
-		title: 'Weather App',
-		serviceType: 'frontend',
-		date: 'Nov 15, 2019',
-		imageUrl: weather,
-		gitUrl: 'https://github.com/Babanila/fut-weather-app'
-	}
-];
-
 export type ProfileType = {
 	name: string;
 	shortName: string;
@@ -149,6 +44,9 @@ export type ProfileType = {
 	headline: string;
 	intro: string;
 	value: string;
+	selectedWorkTitle: string;
+	selectedWorkHeading: string;
+	selectedWorkDescription: string;
 	experienceTitle: string;
 	experienceHeading: string;
 	skillTitle: string;
@@ -172,6 +70,10 @@ export const profile: ProfileType = {
 		"I'm Babajide Williams, a Senior Software Engineer specialising in frontend architecture, React, TypeScript and scalable web applications.",
 	value:
 		'I turn complex problems into intuitive, high-performance digital products, combining strong engineering practices with a user-first mindset.',
+	selectedWorkTitle: 'Selected work',
+	selectedWorkHeading: 'Products built with intent.',
+	selectedWorkDescription:
+		'A selection of platforms I’ve architected and delivered, spanning consumer healthcare, logistics, design systems, and data analytics.',
 	experienceTitle: 'Experience',
 	experienceHeading: 'A decade of shipping at scale.',
 	skillTitle: 'Capabilities',
@@ -188,6 +90,127 @@ export const profleTags: { label: string; accent?: boolean }[] = [
 	{ label: 'Senior Software Engineer', accent: true },
 	{ label: 'Berlin, Germany' },
 	{ label: '10+ years experience' }
+];
+
+export const infos: (keyof ProfileType)[] = ['email', 'location'];
+
+export const socials: SocialType[] = [
+	{ name: 'github', icon: github, link: 'https://github.com/babanila' },
+	{ name: 'linkedin', icon: linkedln, link: 'https://www.linkedin.com/in/babanila/' },
+	{ name: 'facebook', icon: facebook, link: 'https://www.facebook.com/Babanila/' },
+	{ name: 'instagram', icon: instagram, link: 'https://www.instagram.com/babanila/' }
+];
+
+export const exploreInfo: SocialType[] = [
+	{ name: 'Explore Projects', icon: 'ArrowUpRight', iconPosition: 'left' },
+	{ name: 'Download CV', icon: 'Download', iconPosition: 'left' },
+	{ name: 'Get in touch', icon: 'Email', iconPosition: 'left' }
+];
+
+export type Project = {
+	id: string;
+	title: string;
+	year: string;
+	role: string;
+	summary: string;
+	description: string;
+	tags: string[];
+	image: string;
+	impact: string;
+};
+
+export const projects: Project[] = [
+	{
+		id: 'healthhero',
+		title: 'HealthHero',
+		year: '2024',
+		role: 'Senior Frontend Developer',
+		summary:
+			'A digital healthcare platform connecting patients with doctors through seamless online consultations and healthcare services.',
+		description:
+			'Architected and developed high-performance, user-centric healthcare applications using React and TypeScript. Contributed to the patient consultation platform and internal OPS administration system, enabling doctors to manage registrations and monitor patient consultation journeys. Improved OPS performance by 20%, optimized application bundles, and developed a reusable component library adopted across five websites.',
+		tags: ['React', 'TypeScript', 'Next.js', 'REST APIs', 'Design System'],
+		image: projectHealthHero,
+		impact: '20% faster OPS · 5 websites using shared UI components'
+	},
+	{
+		id: 'northio',
+		title: 'North.io',
+		year: '2022',
+		role: 'Frontend Developer',
+		summary:
+			'An advanced geospatial platform transforming complex location-based data into interactive visual experiences.',
+		description:
+			'Contributed to the development of sophisticated geospatial applications with interactive WebGL-based visualizations. Built frontend experiences for exploring and interpreting complex geographical datasets, focusing on rendering performance, responsive interactions, and scalable application architecture.',
+		tags: ['JavaScript', 'React', 'WebGL', 'Geospatial', 'Data Visualization'],
+		image: projectNorthio,
+		impact: 'Interactive geospatial visualization · WebGL rendering'
+	},
+	{
+		id: 'amucad',
+		title: 'AMUCAD',
+		year: '2022',
+		role: 'Frontend Developer',
+		summary:
+			'An AI-powered decision support system designed to improve the identification and management of marine munitions.',
+		description:
+			'Contributed to the development of an AI-driven decision support application for marine munitions detection and assessment. Worked on frontend application experiences that made complex technical data and analytical insights more accessible to users, translating sophisticated workflows into usable interfaces.',
+		tags: ['React', 'JavaScript', 'AI', 'Data Visualization', 'Web Applications'],
+		image: projectAmucad,
+		impact: 'AI-assisted decision support · Complex data interfaces'
+	},
+	{
+		id: 'long-covid',
+		title: 'Long COVID App',
+		year: '2024',
+		role: 'Senior Frontend Developer',
+		summary:
+			'A digital health application supporting Long COVID assessment through structured questionnaires and configurable medical rules.',
+		description:
+			'Collaborated on the architecture and implementation of a digital health application focused on Long COVID assessment. Contributed to the questionnaire experience and configurable Rule Engine, enabling complex medical assessment workflows through structured questions, conditional logic, and reusable application components.',
+		tags: ['React', 'TypeScript', 'Node.js', 'REST APIs', 'Rule Engine'],
+		image: projectLongcovid,
+		impact: 'Configurable questionnaire workflows · Reusable rule engine'
+	},
+	{
+		id: 'fern-arzt-rule-engine',
+		title: 'Healthcare Rule Engine',
+		year: '2024',
+		role: 'Senior Frontend Developer',
+		summary:
+			'A configurable questionnaire and rule engine powering dynamic healthcare assessments and patient journeys.',
+		description:
+			'Developed and maintained configurable questionnaire experiences and rule-driven workflows for healthcare applications. Implemented reusable frontend components, integrated REST APIs, and helped translate complex business and medical requirements into flexible software solutions.',
+		tags: ['React', 'TypeScript', 'Node.js', 'REST APIs', 'Business Logic'],
+		image: projectRuleEngine,
+		impact: 'Reusable assessment logic · Dynamic healthcare workflows'
+	},
+	{
+		id: 'design-system',
+		title: 'Reusable UI Design System',
+		year: '2024',
+		role: 'Senior Frontend Developer',
+		summary:
+			'A shared component ecosystem designed to deliver consistent user experiences across multiple healthcare products.',
+		description:
+			'Designed and developed a reusable UI component library using React and TypeScript. Established consistent interface patterns, reusable components, and maintainable frontend foundations adopted across five websites and multiple applications. Improved development consistency and reduced duplication across product teams.',
+		tags: ['React', 'TypeScript', 'Storybook', 'Sass', 'Design System'],
+		image: projectDesignSystem,
+		impact: '5 websites · Shared component architecture'
+	},
+	{
+		id: 'ecommerce-platforms',
+		title: 'E-commerce & CMS Platforms',
+		year: '2020',
+		role: 'Software Engineer',
+		summary:
+			'Modern e-commerce, content management, and customer-facing platforms built for performance and scalability.',
+		description:
+			'Developed modern websites and digital platforms using React, Gatsby, GraphQL, and Sanity CMS. Built reusable frontend components, integrated content APIs, and delivered responsive user experiences for e-commerce, CRM, and content-driven applications.',
+		tags: ['React', 'Gatsby', 'GraphQL', 'Sanity CMS', 'JavaScript'],
+		image: projectEcommerce,
+		impact: 'Headless CMS · GraphQL integration · Reusable UI'
+	}
 ];
 
 export const about = {

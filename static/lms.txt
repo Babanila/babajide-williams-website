@@ -1,0 +1,34 @@
+# Babajide Williams
+
+> Senior Software Engineer specialising in frontend development,
+> full-stack engineering, and modern web technologies.
+
+## About
+
+Babajide Williams is a software engineer with 10+ years of
+experience building scalable, high-performance web applications.
+
+## Technical Skills
+
+- JavaScript
+- TypeScript
+- React
+- Svelte
+- SvelteKit
+- Next.js
+- Node.js
+- Python
+- AWS
+- Docker
+- Kubernetes
+- Terraform
+
+## Projects
+
+- Portfolio: https://your-domain.com/
+- GitHub: https://github.com/Babanila
+- LinkedIn: https://www.linkedin.com/
+
+## Contact
+
+Visit the portfolio website for professional enquiries.
