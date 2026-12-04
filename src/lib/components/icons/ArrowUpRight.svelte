@@ -1,11 +1,11 @@
 <script lang="ts">
-	export let className = '';
+	export let size = 15;
 </script>
 
 <svg
 	xmlns="http://www.w3.org/2000/svg"
-	width="15"
-	height="15"
+	width={size}
+	height={size}
 	viewBox="0 0 24 24"
 	fill="none"
 	stroke="currentColor"
@@ -13,7 +13,7 @@
 	stroke-linecap="round"
 	stroke-linejoin="round"
 	aria-hidden="true"
-	class={className}
+	class={$$props.class ?? ''}
 >
 	<path d="M7 17 17 7" />
 	<path d="M7 7h10v10" />
