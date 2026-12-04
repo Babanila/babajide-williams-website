@@ -53,7 +53,7 @@
 				error = result.message || contact.resultError;
 			}
 		} catch (err) {
-			console.error('Form submission failed:', err);
+			// console.error('Form submission failed:', err);
 			status = 'idle';
 			error = contact.formFailedError;
 		}
