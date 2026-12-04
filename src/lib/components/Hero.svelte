@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { ComponentType } from 'svelte';
-	import ArrowUpRight from '$lib/components/ArrowUpRight.svelte';
-	import Email from '$lib/components/Email.svelte';
+	import ArrowUpRight from '$lib/components/icons/ArrowUpRight.svelte';
+	import Email from '$lib/components/icons/Email.svelte';
 	import Button from './Button.svelte';
-	import Download from './Download.svelte';
+	import Download from './icons/Download.svelte';
 	import cv from '$lib/pdf/Babajide_Williams_CV.pdf';
 	import { exploreInfo, profile, profleTags } from '../../data';
 

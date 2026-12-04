@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Button from './Button.svelte';
-	import ArrowUpRight from './ArrowUpRight.svelte';
-	import CheckBadge from './CheckBadge.svelte';
+	import ArrowUpRight from './icons/ArrowUpRight.svelte';
+	import CheckBadge from './icons/CheckBadge.svelte';
 	import { contact, profile } from '../../data';
 	import type { Status } from '../../data';
 
