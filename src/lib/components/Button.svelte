@@ -152,7 +152,7 @@
 		background-color: #141413;
 	}
 	.primary:hover:not(:disabled) {
-		background-color: #2f6bff;
+		background-color: #1d4ed8;
 	}
 
 	.secondary {
@@ -179,11 +179,11 @@
 		padding: 0.75rem 0.5rem;
 	}
 	.ghost:hover:not(:disabled) {
-		color: #2f6bff;
+		color: #1d4ed8;
 	}
 
 	.active {
-		color: #2f6bff;
+		color: #1d4ed8;
 		text-decoration: underline;
 	}
 

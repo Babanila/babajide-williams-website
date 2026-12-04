@@ -164,7 +164,7 @@
 		margin: 0.25rem 0 0;
 		font-size: 0.875rem;
 		font-weight: 500;
-		color: var(--color-accent, #2f6bff);
+		color: var(--color-accent, #1d4ed8);
 	}
 
 	.modal-description {

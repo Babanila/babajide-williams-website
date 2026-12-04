@@ -88,7 +88,7 @@
 	.role-title {
 		margin: 0.25rem 0 0;
 		font-size: 0.875rem;
-		color: var(--color-accent, #2f6bff);
+		color: var(--color-accent, #1d4ed8);
 	}
 
 	.role-period {
