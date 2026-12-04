@@ -32,36 +32,35 @@
 			<div class="hero-btns">
 				{#each exploreInfo as item (item.name)}
 					{#if item.name === 'Download CV'}
-						<a
-							download="Babajide_Wiliams_CV.pdf"
+						<Button
+							href={cv}
+							download="Babajide_Williams_CV.pdf"
 							target="_blank"
 							rel="noopener noreferrer"
-							href={cv}
+							class="ghost md"
+							icon={iconMap[item.icon]}
+							iconPosition={item.iconPosition}
 						>
-							<Button
-								class="ghost md underline"
-								icon={iconMap[item.icon]}
-								iconPosition={item.iconPosition}
-							>
-								{item.name}
-							</Button>
-						</a>
+							{item.name}
+						</Button>
 					{:else if item.name === 'Get in touch'}
-						<a href="#contact">
-							<Button class="ghost md" icon={iconMap[item.icon]} iconPosition={item.iconPosition}>
-								{item.name}
-							</Button>
-						</a>
+						<Button
+							href="#contact"
+							class="ghost md"
+							icon={iconMap[item.icon]}
+							iconPosition={item.iconPosition}
+						>
+							{item.name}
+						</Button>
 					{:else}
-						<a href="#projects">
-							<Button
-								class="ghost md underline"
-								icon={iconMap[item.icon]}
-								iconPosition={item.iconPosition}
-							>
-								{item.name}
-							</Button>
-						</a>
+						<Button
+							href="#projects"
+							class="ghost md"
+							icon={iconMap[item.icon]}
+							iconPosition={item.iconPosition}
+						>
+							{item.name}
+						</Button>
 					{/if}
 				{/each}
 			</div>
@@ -113,6 +112,11 @@
 		justify-content: center;
 		align-items: center;
 		gap: 0.75rem;
+		pointer-events: none;
+		cursor: default;
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-touch-callout: none;
 	}
 
 	.tag {
@@ -124,11 +128,11 @@
 
 	.tag.accent {
 		background-color: #dce8ff;
-		color: #2f6bff;
+		color: #1d4ed8;
 	}
 
 	.hero-btns {
-		gap: 1rem;
+		gap: 2rem;
 		width: 100%;
 		display: flex;
 		flex-wrap: wrap;

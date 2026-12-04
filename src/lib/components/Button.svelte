@@ -1,42 +1,99 @@
 <script lang="ts">
 	import type { ComponentType } from 'svelte';
-	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
+	type BaseProps = {
+		disabled?: boolean;
+		icon?: ComponentType;
+		iconPosition?: 'left' | 'right';
+		class?: string;
+	};
+
+	type ButtonProps = BaseProps &
+		HTMLButtonAttributes & {
+			href?: undefined;
+		};
+
+	type AnchorProps = BaseProps &
+		HTMLAnchorAttributes & {
+			href: string;
+		};
+
+	type $$Props = ButtonProps | AnchorProps;
+
+	export let href: string | undefined = undefined;
 	export let type: HTMLButtonAttributes['type'] = 'button';
 	export let disabled = false;
 	export let icon: ComponentType | undefined = undefined;
 	export let iconPosition: 'left' | 'right' = 'left';
+
+	let className = '';
+	export { className as class };
 </script>
 
-<button
-	{type}
-	{disabled}
-	on:click
-	on:mouseover
-	on:mouseenter
-	on:mouseleave
-	on:focus
-	{...$$restProps}
->
-	{#if icon && iconPosition === 'left'}
-		<span class="btn-icon" aria-hidden="true">
-			<svelte:component this={icon} />
-		</span>
-	{/if}
+{#if href}
+	<a
+		{href}
+		class="btn {className}"
+		aria-disabled={disabled || undefined}
+		tabindex={disabled ? -1 : undefined}
+		on:click
+		on:mouseover
+		on:mouseenter
+		on:mouseleave
+		on:focus
+		{...$$restProps}
+	>
+		{#if icon && iconPosition === 'left'}
+			<span class="btn-icon" aria-hidden="true">
+				<svelte:component this={icon} />
+			</span>
+		{/if}
 
-	<span class="btn-label">
-		<slot />
-	</span>
-
-	{#if icon && iconPosition === 'right'}
-		<span class="btn-icon" aria-hidden="true">
-			<svelte:component this={icon} />
+		<span class="btn-label">
+			<slot />
 		</span>
-	{/if}
-</button>
+
+		{#if icon && iconPosition === 'right'}
+			<span class="btn-icon" aria-hidden="true">
+				<svelte:component this={icon} />
+			</span>
+		{/if}
+	</a>
+{:else}
+	<button
+		{type}
+		{disabled}
+		class="btn {className}"
+		on:click
+		on:mouseover
+		on:mouseenter
+		on:mouseleave
+		on:focus
+		{...$$restProps}
+	>
+		{#if icon && iconPosition === 'left'}
+			<span class="btn-icon" aria-hidden="true">
+				<svelte:component this={icon} />
+			</span>
+		{/if}
+
+		<span class="btn-label">
+			<slot />
+		</span>
+
+		{#if icon && iconPosition === 'right'}
+			<span class="btn-icon" aria-hidden="true">
+				<svelte:component this={icon} />
+			</span>
+		{/if}
+	</button>
+{/if}
 
 <style>
-	button {
+	.btn {
+		min-height: 48px;
+		min-width: 48px;
 		height: 50px;
 		display: inline-flex;
 		align-items: center;
@@ -44,6 +101,7 @@
 		gap: 0.5rem;
 		line-height: 1;
 		color: #ffffff;
+		text-decoration: none;
 		border-radius: 6px;
 		border: none;
 		padding: 16px;
@@ -55,13 +113,16 @@
 			color 150ms ease;
 	}
 
-	button:disabled {
+	.btn:disabled,
+	.btn[aria-disabled='true'] {
 		opacity: 0.6;
 		cursor: not-allowed;
+		pointer-events: none;
 	}
 
 	.pill {
 		height: auto;
+		min-height: 48px;
 		border-radius: 9999px;
 		padding: 0.625rem 1.25rem;
 		font-size: 0.875rem;
@@ -91,7 +152,7 @@
 		background-color: #141413;
 	}
 	.primary:hover:not(:disabled) {
-		background-color: #3a86ff;
+		background-color: #2f6bff;
 	}
 
 	.secondary {
@@ -114,14 +175,15 @@
 		color: #141413;
 		font-weight: 600;
 		height: auto;
-		padding: 0;
+		min-height: 48px;
+		padding: 0.75rem 0.5rem;
 	}
 	.ghost:hover:not(:disabled) {
-		color: #3a86ff;
+		color: #2f6bff;
 	}
 
 	.active {
-		color: #3a86ff;
+		color: #2f6bff;
 		text-decoration: underline;
 	}
 
