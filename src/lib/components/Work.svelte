@@ -33,7 +33,13 @@
 						aria-label="View case study for {project.title}"
 						on:click={() => handleOpen(project)}
 					>
-						<img src={project.image} alt="{project.title} product" class="preview-image" />
+						<img
+							src={project.image}
+							alt="{project.title} product"
+							class="preview-image"
+							fetchpriority={index === 0 ? 'high' : 'auto'}
+							loading={index === 0 ? 'eager' : 'lazy'}
+						/>
 						<span class="preview-badge" aria-hidden="true">
 							<ArrowUpRight size={18} />
 						</span>
@@ -199,7 +205,7 @@
 		margin: 0.25rem 0 0;
 		font-size: 0.875rem;
 		font-weight: 500;
-		color: var(--color-accent, #2f6bff);
+		color: var(--color-accent, #1d4ed8);
 	}
 
 	.project-summary {

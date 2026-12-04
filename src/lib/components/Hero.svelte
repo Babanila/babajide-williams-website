@@ -54,7 +54,7 @@
 						</Button>
 					{:else}
 						<Button
-							href="#projects"
+							href="#work"
 							class="ghost md"
 							icon={iconMap[item.icon]}
 							iconPosition={item.iconPosition}
