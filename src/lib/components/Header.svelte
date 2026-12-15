@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
 	import { onDestroy } from 'svelte';
-	import { profile } from '../../data';
+	import type { ProfileType } from '$lib/data/types';
+
+	export let profile: ProfileType;
 
 	const links = [
 		{ href: '#work', label: 'Work' },

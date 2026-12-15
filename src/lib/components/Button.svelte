@@ -1,28 +1,6 @@
 <script lang="ts">
 	import type { ComponentType } from 'svelte';
-	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
-
-	type BaseProps = {
-		disabled?: boolean;
-		icon?: ComponentType;
-		iconPosition?: 'left' | 'right';
-		class?: string;
-	};
-
-	type ButtonProps = BaseProps &
-		Omit<HTMLButtonAttributes, 'class' | 'type' | 'disabled'> & {
-			href?: undefined;
-			type?: HTMLButtonAttributes['type'];
-		};
-
-	type AnchorProps = BaseProps &
-		Omit<HTMLAnchorAttributes, 'class' | 'type'> & {
-			href: string;
-			type?: never;
-			disabled?: never;
-		};
-
-	type $$Props = ButtonProps | AnchorProps;
+	import type { HTMLButtonAttributes } from 'svelte/elements';
 
 	export let href: string | undefined = undefined;
 	export let type: HTMLButtonAttributes['type'] = 'button';

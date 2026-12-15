@@ -1,8 +1,11 @@
 <script lang="ts">
-	import { experience, profile } from '../../data';
+	import type { ExperienceType, ProfileType } from '$lib/data/types';
+
+	export let experience: ExperienceType[];
+	export let profile: ProfileType;
 </script>
 
-<section id="experience" class="experience-section">
+<section id="experience" class="experience-section section">
 	<div class="experience-container">
 		<p class="eyebrow">{profile.experienceTitle}</p>
 		<h2 class="heading">{profile.experienceHeading}</h2>
@@ -32,30 +35,11 @@
 <style>
 	.experience-section {
 		box-sizing: border-box;
-		padding: 4rem 1.5rem;
 	}
 
 	.experience-container {
 		max-width: 1080px;
 		margin: 0 auto;
-	}
-
-	.eyebrow {
-		margin: 0;
-		font-size: 0.75rem;
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: 0.18em;
-		color: #a3a3a3;
-	}
-
-	.heading {
-		margin: 0.75rem 0 0;
-		font-family: var(--font-display, inherit);
-		font-size: 1.875rem;
-		font-weight: 600;
-		letter-spacing: -0.025em;
-		color: var(--color-ink, #141413);
 	}
 
 	.experience-list {
@@ -118,10 +102,6 @@
 			line-height: 2.5rem;
 		}
 
-		.experience-section {
-			padding: 6rem 3rem;
-		}
-
 		.role-row {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			gap: 2rem;
@@ -133,13 +113,6 @@
 
 		.points-list {
 			grid-column: span 8 / span 8;
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.experience-section {
-			padding-left: 5rem;
-			padding-right: 5rem;
 		}
 	}
 </style>

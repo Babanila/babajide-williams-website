@@ -1,5 +1,8 @@
 <script lang="ts">
-	import { profile, socials } from '../../data';
+	import type { ProfileType, SocialType } from '$lib/data/types';
+
+	export let profile: ProfileType;
+	export let socials: SocialType[];
 
 	const currentYear = new Date().getFullYear();
 </script>

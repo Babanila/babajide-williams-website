@@ -1,9 +1,12 @@
 <script lang="ts">
-	import { profile, skillGroups } from '../../data';
+	import type { ProfileType } from '$lib/data/types';
+
+	export let skillGroups: { title: string; items: string[] }[];
+	export let profile: ProfileType;
 </script>
 
-<section id="skills" class="skills-section">
-	<div class="skills-container">
+<section id="skills" class="skills-section section">
+	<div class="container">
 		<p class="eyebrow">{profile.skillTitle}</p>
 		<h2 class="heading">{profile.skillHeading}</h2>
 
@@ -25,31 +28,10 @@
 <style>
 	.skills-section {
 		box-sizing: border-box;
-		padding: 4rem 1.5rem;
-	}
-
-	.skills-container {
-		max-width: 1280px;
-		margin: 0 auto;
-	}
-
-	.eyebrow {
-		margin: 0;
-		font-size: 0.75rem;
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: 0.18em;
-		color: #a3a3a3;
 	}
 
 	.heading {
-		margin: 0.75rem 0 0;
 		max-width: 42rem;
-		font-family: var(--font-display, inherit);
-		font-size: 1.875rem;
-		font-weight: 600;
-		letter-spacing: -0.025em;
-		color: var(--color-ink, #141413);
 	}
 
 	.skills-grid {
@@ -101,18 +83,9 @@
 			font-size: 2.25rem;
 			line-height: 2.5rem;
 		}
-
-		.skills-section {
-			padding: 6rem 3rem;
-		}
 	}
 
 	@media (min-width: 1024px) {
-		.skills-section {
-			padding-left: 5rem;
-			padding-right: 5rem;
-		}
-
 		.skills-grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}

@@ -2,10 +2,12 @@
 	import Button from './Button.svelte';
 	import ArrowUpRight from './icons/ArrowUpRight.svelte';
 	import CheckBadge from './icons/CheckBadge.svelte';
-	import { contact, profile } from '../../data';
-	import type { Status } from '../../data';
+	import type { ContactType, ProfileType } from '$lib/data/types';
 
-	let status: Status = 'idle';
+	export let contact: ContactType;
+	export let profile: ProfileType;
+
+	let status: 'idle' | 'sending' | 'sent' = 'idle';
 	let name = '';
 	let email = '';
 	let message = '';
@@ -53,14 +55,14 @@
 				error = result.message || contact.resultError;
 			}
 		} catch (err) {
-			// console.error('Form submission failed:', err);
+			console.error('Form submission failed:', err);
 			status = 'idle';
 			error = contact.formFailedError;
 		}
 	};
 </script>
 
-<section id="contact" class="contact-section">
+<section id="contact" class="contact-section section">
 	<div class="contact-grid">
 		<div class="contact-info">
 			<p class="eyebrow">{contact.title}</p>
@@ -142,7 +144,6 @@
 <style>
 	.contact-section {
 		box-sizing: border-box;
-		padding: 4rem 1.5rem;
 	}
 
 	.contact-grid {
@@ -150,24 +151,6 @@
 		margin: 0 auto;
 		display: grid;
 		gap: 3.5rem;
-	}
-
-	.eyebrow {
-		margin: 0;
-		font-size: 0.75rem;
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: 0.18em;
-		color: #a3a3a3;
-	}
-
-	.heading {
-		margin: 0.75rem 0 0;
-		font-family: var(--font-display, inherit);
-		font-size: 1.875rem;
-		font-weight: 600;
-		letter-spacing: -0.025em;
-		color: var(--color-ink, #141413);
 	}
 
 	.description {
@@ -300,10 +283,6 @@
 			font-size: 1.5rem;
 		}
 
-		.contact-section {
-			padding: 6rem 3rem;
-		}
-
 		.contact-form {
 			padding: 2rem;
 		}
@@ -316,11 +295,6 @@
 	@media (min-width: 1024px) {
 		.contact-grid {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
-		}
-
-		.contact-section {
-			padding-left: 5rem;
-			padding-right: 5rem;
 		}
 
 		.contact-info,
