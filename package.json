@@ -7,8 +7,8 @@
 		"npm": ">=10.0.0"
 	},
 	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
+		"dev": "node scripts/optimize-images.mjs && vite dev",
+		"build": "node scripts/optimize-images.mjs && vite build",
 		"preview": "vite preview",
 		"test": "npm run test:integration && npm run test:unit",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
