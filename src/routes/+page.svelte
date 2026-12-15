@@ -15,9 +15,10 @@
 	import { projects } from '$lib/data/projects';
 	import { skillGroups } from '$lib/data/skills';
 	import type { Project } from '$lib/data/types';
+	import type Modal from '$lib/components/Modal.svelte';
 
 	let selectedProject: Project | null = null;
-	let ModalComp: any = null;
+	let ModalComp: typeof Modal | null = null;
 
 	async function loadModal() {
 		if (!ModalComp) {

@@ -96,9 +96,7 @@ test('shows email error for invalid email', async () => {
 });
 
 test('submits form successfully and shows success state', async () => {
-	mockFetch.mockResolvedValueOnce(
-		new Response(JSON.stringify({ success: true }), { status: 200 })
-	);
+	mockFetch.mockResolvedValueOnce(new Response(JSON.stringify({ success: true }), { status: 200 }));
 
 	render(ContactForm, { props: { contact: mockContact, profile: mockProfile } });
 
@@ -142,9 +140,7 @@ test('shows error state when submission fails', async () => {
 });
 
 test('reset button returns form to idle state after success', async () => {
-	mockFetch.mockResolvedValueOnce(
-		new Response(JSON.stringify({ success: true }), { status: 200 })
-	);
+	mockFetch.mockResolvedValueOnce(new Response(JSON.stringify({ success: true }), { status: 200 }));
 
 	render(ContactForm, { props: { contact: mockContact, profile: mockProfile } });
 
