@@ -3,14 +3,22 @@
 	import ContactForm from '$lib/components/ContactForm.svelte';
 	import Experience from '$lib/components/Experience.svelte';
 	import Hero from '$lib/components/Hero.svelte';
-	import Modal from '$lib/components/Modal.svelte';
 	import Skills from '$lib/components/Skills.svelte';
 	import Work from '$lib/components/Work.svelte';
 	import type { Project } from '../data';
 
 	let selectedProject: Project | null = null;
+	let Modal: any = null;
+
+	async function loadModal() {
+		if (!Modal) {
+			const mod = await import('$lib/components/Modal.svelte');
+			Modal = mod.default;
+		}
+	}
 
 	function openModal(project: Project) {
+		loadModal();
 		selectedProject = project;
 	}
 
@@ -30,7 +38,9 @@
 <Experience />
 <Skills />
 <ContactForm />
-<Modal project={selectedProject} on:close={closeModal} />
+{#if Modal && selectedProject}
+	<Modal project={selectedProject} on:close={closeModal} />
+{/if}
 
 <style>
 </style>
