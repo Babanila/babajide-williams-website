@@ -4,8 +4,8 @@
 	import { about, profile, stats } from '../../data';
 </script>
 
-<section id="about" class="about-section">
-	<div class="about-container">
+<section id="about" class="about-section section">
+	<div class="container">
 		<p class="eyebrow">{about.title}</p>
 
 		<div class="about-grid">
@@ -49,21 +49,10 @@
 <style>
 	.about-section {
 		box-sizing: border-box;
-		padding: 4rem 1.5rem;
 	}
 
-	.about-container {
-		max-width: 1280px;
-		margin: 0 auto;
-	}
-
-	.eyebrow {
+	.heading {
 		margin: 0;
-		font-size: 0.75rem;
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: 0.18em;
-		color: #a3a3a3;
 	}
 
 	.about-grid {
@@ -71,15 +60,6 @@
 		display: grid;
 		align-items: start;
 		gap: 3rem;
-	}
-
-	.heading {
-		margin: 0;
-		font-family: var(--font-display, inherit);
-		font-size: 1.875rem;
-		font-weight: 600;
-		letter-spacing: -0.025em;
-		color: var(--color-ink, #141413);
 	}
 
 	.bio-copy {
@@ -140,10 +120,6 @@
 	}
 
 	@media (min-width: 768px) {
-		.about-section {
-			padding: 6rem 3rem;
-		}
-
 		.heading {
 			font-size: 2.5rem;
 			line-height: 1.15;
@@ -165,11 +141,6 @@
 	}
 
 	@media (min-width: 1024px) {
-		.about-section {
-			padding-left: 5rem;
-			padding-right: 5rem;
-		}
-
 		.about-grid {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			gap: 4rem;
