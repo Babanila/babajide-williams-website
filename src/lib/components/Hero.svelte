@@ -4,8 +4,12 @@
 	import Email from '$lib/components/icons/Email.svelte';
 	import Button from './Button.svelte';
 	import Download from './icons/Download.svelte';
-	import cv from '$lib/pdf/Babajide_Williams_CV.pdf';
-	import { exploreInfo, profile, profleTags } from '../../data';
+	import type { ProfileType, SocialType } from '$lib/data/types';
+
+	export let cv: string;
+	export let exploreInfo: SocialType[];
+	export let profile: ProfileType;
+	export let profleTags: { label: string; accent?: boolean }[];
 
 	const iconMap: Record<string, ComponentType> = {
 		ArrowUpRight,

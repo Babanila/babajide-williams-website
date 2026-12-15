@@ -3,8 +3,10 @@
 	import ArrowUpRight from '$lib/components/icons/ArrowUpRight.svelte';
 	import Button from './Button.svelte';
 	import Img from './Img.svelte';
-	import { profile, projects, type Project } from '../../data';
+	import type { ProfileType, Project } from '$lib/data/types';
 
+	export let profile: ProfileType;
+	export let projects: Project[];
 	export let onOpen: ((project: Project) => void) | undefined = undefined;
 
 	const dispatch = createEventDispatcher<{ open: Project }>();

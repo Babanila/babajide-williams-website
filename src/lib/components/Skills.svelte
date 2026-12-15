@@ -1,5 +1,8 @@
 <script lang="ts">
-	import { profile, skillGroups } from '../../data';
+	import type { ProfileType } from '$lib/data/types';
+
+	export let skillGroups: { title: string; items: string[] }[];
+	export let profile: ProfileType;
 </script>
 
 <section id="skills" class="skills-section section">

@@ -1,5 +1,8 @@
 <script lang="ts">
-	import { experience, profile } from '../../data';
+	import type { ExperienceType, ProfileType } from '$lib/data/types';
+
+	export let experience: ExperienceType[];
+	export let profile: ProfileType;
 </script>
 
 <section id="experience" class="experience-section section">
@@ -112,5 +115,4 @@
 			grid-column: span 8 / span 8;
 		}
 	}
-
 </style>

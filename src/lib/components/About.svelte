@@ -1,7 +1,15 @@
 <script lang="ts">
 	import profile_image from '$lib/images/profile-image.webp';
 	import Img from './Img.svelte';
-	import { about, profile, stats } from '../../data';
+	import type { ProfileType } from '$lib/data/types';
+
+	export let about: {
+		title: string;
+		headline: string;
+		descriptions: string[];
+	};
+	export let profile: ProfileType;
+	export let stats: { value: string; label: string }[];
 </script>
 
 <section id="about" class="about-section section">

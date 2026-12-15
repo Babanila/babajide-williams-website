@@ -2,10 +2,12 @@
 	import Button from './Button.svelte';
 	import ArrowUpRight from './icons/ArrowUpRight.svelte';
 	import CheckBadge from './icons/CheckBadge.svelte';
-	import { contact, profile } from '../../data';
-	import type { Status } from '../../data';
+	import type { ContactType, ProfileType } from '$lib/data/types';
 
-	let status: Status = 'idle';
+	export let contact: ContactType;
+	export let profile: ProfileType;
+
+	let status: 'idle' | 'sending' | 'sent' = 'idle';
 	let name = '';
 	let email = '';
 	let message = '';
