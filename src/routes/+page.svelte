@@ -3,7 +3,6 @@
 	import ContactForm from '$lib/components/ContactForm.svelte';
 	import Experience from '$lib/components/Experience.svelte';
 	import Hero from '$lib/components/Hero.svelte';
-	import Modal from '$lib/components/Modal.svelte';
 	import Skills from '$lib/components/Skills.svelte';
 	import Work from '$lib/components/Work.svelte';
 	import Footer from '$lib/components/Footer.svelte';
