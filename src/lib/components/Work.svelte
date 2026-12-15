@@ -2,11 +2,22 @@
 	import { createEventDispatcher } from 'svelte';
 	import ArrowUpRight from '$lib/components/icons/ArrowUpRight.svelte';
 	import Button from './Button.svelte';
+	import Img from './Img.svelte';
 	import { profile, projects, type Project } from '../../data';
 
 	export let onOpen: ((project: Project) => void) | undefined = undefined;
 
 	const dispatch = createEventDispatcher<{ open: Project }>();
+
+	const imageNames: Record<string, string> = {
+		healthhero: 'project-healthhero',
+		northio: 'project-northio',
+		amucad: 'project-amucad',
+		'long-covid': 'project-longcovid',
+		'fern-arzt-rule-engine': 'project-rule-engine',
+		'design-system': 'project-design-system',
+		'ecommerce-platforms': 'project-ecommerce'
+	};
 
 	function handleOpen(project: Project) {
 		onOpen?.(project);
@@ -33,11 +44,12 @@
 						aria-label="View case study for {project.title}"
 						on:click={() => handleOpen(project)}
 					>
-						<img
+						<Img
 							src={project.image}
+							name={imageNames[project.id]}
 							alt="{project.title} product"
-							class="preview-image"
-							fetchpriority={index === 0 ? 'high' : 'auto'}
+							imgClass="preview-image"
+							sizes="(max-width: 768px) 100vw, 50vw"
 							loading={index === 0 ? 'eager' : 'lazy'}
 						/>
 						<span class="preview-badge" aria-hidden="true">
@@ -147,7 +159,7 @@
 		text-align: left;
 	}
 
-	.preview-image {
+	:global(.preview-image) {
 		display: block;
 		width: 100%;
 		aspect-ratio: 16 / 10;
@@ -155,7 +167,7 @@
 		transition: transform 700ms cubic-bezier(0, 0, 0.2, 1);
 	}
 
-	.preview-button:hover .preview-image {
+	.preview-button:hover :global(.preview-image) {
 		transform: scale(1.035);
 	}
 
