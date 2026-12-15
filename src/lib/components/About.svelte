@@ -1,5 +1,6 @@
 <script lang="ts">
 	import profile_image from '$lib/images/profile-image.webp';
+	import Img from './Img.svelte';
 	import { about, profile, stats } from '../../data';
 </script>
 
@@ -19,7 +20,14 @@
 
 			<div class="portrait-column">
 				<div class="portrait-frame">
-					<img src={profile_image} alt="{profile.name}, {profile.role}" class="portrait-img" />
+					<Img
+						src={profile_image}
+						name="profile-image"
+						alt="{profile.name}, {profile.role}"
+						imgClass="portrait-img"
+						sizes="(max-width: 768px) 100vw, 25vw"
+						loading="eager"
+					/>
 				</div>
 				<p class="portrait-caption">
 					{profile.name} &middot; {profile.location}
@@ -94,7 +102,7 @@
 		background-color: #f5f5f5;
 	}
 
-	.portrait-img {
+	:global(.portrait-img) {
 		display: block;
 		width: 100%;
 		aspect-ratio: 4 / 5;
