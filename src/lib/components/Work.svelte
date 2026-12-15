@@ -25,8 +25,8 @@
 	}
 </script>
 
-<section id="work" class="work-section">
-	<div class="work-container">
+<section id="work" class="work-section section">
+	<div class="container">
 		<div class="work-header">
 			<div>
 				<p class="eyebrow">{profile.selectedWorkTitle}</p>
@@ -94,12 +94,6 @@
 <style>
 	.work-section {
 		box-sizing: border-box;
-		padding: 4rem 1.5rem;
-	}
-
-	.work-container {
-		max-width: 1280px;
-		margin: 0 auto;
 	}
 
 	.work-header {
@@ -107,24 +101,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
-	}
-
-	.eyebrow {
-		margin: 0;
-		font-size: 0.75rem;
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: 0.18em;
-		color: #a3a3a3;
-	}
-
-	.heading {
-		margin: 0.75rem 0 0;
-		font-family: var(--font-display, inherit);
-		font-size: 1.875rem;
-		font-weight: 600;
-		letter-spacing: -0.025em;
-		color: var(--color-ink, #141413);
 	}
 
 	.header-description {
@@ -263,10 +239,6 @@
 	}
 
 	@media (min-width: 768px) {
-		.work-section {
-			padding: 6rem 3rem;
-		}
-
 		.work-header {
 			margin-bottom: 4rem;
 			flex-direction: row;
@@ -298,11 +270,6 @@
 	}
 
 	@media (min-width: 1024px) {
-		.work-section {
-			padding-left: 5rem;
-			padding-right: 5rem;
-		}
-
 		.project-card {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			gap: 3rem;
